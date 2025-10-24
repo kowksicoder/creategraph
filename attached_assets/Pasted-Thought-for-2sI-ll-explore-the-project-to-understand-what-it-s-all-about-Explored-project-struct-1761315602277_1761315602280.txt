@@ -1,0 +1,54 @@
+Thought for 2sI'll explore the project to understand what it's all about.
+
+Explored project structureBased on my exploration of the codebase, here's what this project is all about:
+
+## **CreatorsGraph - Creator Economy Dashboard**
+
+This is a comprehensive analytics and discovery platform for the **Web3 creator economy**. It's designed to track, analyze, and showcase creators, builders, and influencers across multiple blockchain ecosystems and platforms.
+
+### **Core Features:**
+
+1. **Multi-Ecosystem Analytics** - The dashboard provides specialized views for different creator categories:
+
+1. **Zora NFT Creators** - Track NFT mints, volume, and floor prices
+2. **Base Builders** - Monitor smart contract deployments, gas efficiency, and TVL
+3. **Farcaster Casters** - Analyze social engagement (casts, likes, recasts)
+4. **Clanker Token Creators** - Track token launches and market performance
+5. **Pumpfun Meme Creators** - Monitor meme coin trading and ATH prices
+
+
+
+2. **Creator Rankings & Profiles** - A comprehensive table showing creators ranked by:
+
+1. Followers across platforms
+2. Weekly growth rates
+3. Engagement metrics
+4. Funding received
+5. Projects launched
+6. Token activity
+
+
+
+3. **DeFi Integration Features** (in development):
+
+1. **Swap** - Token swapping with smart routing
+2. **Bridge** - Cross-chain asset transfers
+3. **Creator Tools** - Launch creator tokens, manage audiences, view analytics
+
+
+
+4. **Search & Filtering** - Users can search creators by name/handle and filter by type (Creator/Builder/Influencer) and category
+5. **Dark Mode Support** - Full dark/light theme toggle with a modern purple-blue color scheme
+
+
+### **Tech Stack:**
+
+- Next.js 14 with App Router
+- React 18 with TypeScript
+- Tailwind CSS + shadcn/ui components
+- Supabase integration (for data persistence)
+- Wallet integration (RainbowKit/Wagmi for Web3)
+- Mock data system for creators
+
+
+This is essentially a **Web3 analytics platform** that helps users discover top creators across different blockchain ecosystems and understand their performance metrics across multiple platforms.
