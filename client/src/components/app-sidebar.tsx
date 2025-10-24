@@ -68,7 +68,7 @@ const bottomMenuItems = [
   },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({ onSectionChange }: { onSectionChange?: (section: string) => void }) {
   const [location] = useLocation();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     "Creator Economy": true,

@@ -8,21 +8,23 @@ import { SearchAndFilters } from "@/components/search-and-filters";
 import { CreatorRankingsTable } from "@/components/creator-rankings-table";
 import { CreatorEcosystemCards } from "@/components/creator-ecosystem-cards";
 import { ProtocolRankingsTable } from "@/components/protocol-rankings-table";
+import ZoraCoinsTable from "@/components/zora-coins-table";
+import KarmaGrantsTable from "@/components/karma-grants-table";
 import { useToast } from "@/hooks/use-toast";
-import type { Creator, Chain, Category } from "@db/schema";
+import type { Creator, Category, CreatorType } from "@shared/schema";
 import { useEffect } from "react";
 
 interface HomeProps {
-  onSectionChange?: (section: string) => void;
+  onSectionChange?: (section: string | null) => void;
   activeSection?: string | null;
 }
 
 export default function Home({ onSectionChange, activeSection }: HomeProps) {
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedType, setSelectedType] = useState<"All" | "Creator" | "Protocol">("All");
+  const [selectedType, setSelectedType] = useState<CreatorType>("All");
   const [selectedCategory, setSelectedCategory] = useState<Category | "All">("All");
-  const [selectedChain, setSelectedChain] = useState<Chain | "All">("All");
+  const [selectedChain, setSelectedChain] = useState<string | "All">("All");
   const [activeTab, setActiveTab] = useState("overview");
 
   const every1Protocols = [
@@ -152,7 +154,7 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
     const params = new URLSearchParams(window.location.search);
     const section = window.location.pathname.split('/').pop();
     if (section && section !== '' && section !== 'dashboards') {
-      setActiveSection(section);
+      onSectionChange?.(section as any);
     }
   }, []);
 
@@ -208,7 +210,8 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
             <p className="text-muted-foreground">NFT creators and coins on the Zora network</p>
           </div>
         </div>
-        <ProtocolRankingsTable protocols={zoraProtocols} isLoading={isLoadingZora} />
+        {/* Use a dedicated Zora table for richer coin fields */}
+        <ZoraCoinsTable coins={zoraProtocols as any} isLoading={isLoadingZora} />
       </div>
     );
   }
@@ -331,7 +334,7 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
             <p className="text-muted-foreground">Grant programs and public goods funding from Octant</p>
           </div>
         </div>
-        <ProtocolRankingsTable protocols={karmaProtocols} isLoading={isLoadingKarma} />
+        <KarmaGrantsTable grants={karmaGrants?.data || []} isLoading={isLoadingKarma} />
       </div>
     );
   }
@@ -386,7 +389,7 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         selectedType={selectedType}
-        onTypeChange={setSelectedType}
+        onTypeChange={(t) => setSelectedType(t)}
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
       />

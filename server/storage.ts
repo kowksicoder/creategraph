@@ -62,7 +62,6 @@ export class MemStorage implements IStorage {
         type: "Creator",
         category: "Zora",
         chain: "Ethereum",
-        chain: "Ethereum",
         followers: 125000,
         weeklyGrowth: 8.5,
         engagement: 45000,
@@ -525,11 +524,25 @@ export class MemStorage implements IStorage {
 
     allCreators.forEach((creator) => {
       const id = randomUUID();
-      this.creators.set(id, { 
-        ...creator, 
+      // Provide defaults for required numeric fields to ensure the object
+      // conforms to the `Creator` shape expected by the in-memory map.
+      const defaults = {
+        followers: 0,
+        weeklyGrowth: 0,
+        engagement: 0,
+        funding: 0,
+        projectsLaunched: 0,
+        tokensCreated: 0,
+      } as const;
+
+      const normalized = {
+        ...defaults,
+        ...(creator as any),
         id,
         createdAt: new Date(),
-      });
+      } as Creator;
+
+      this.creators.set(id, normalized);
     });
   }
 

@@ -13,7 +13,7 @@ import Tools from "@/pages/tools";
 import Dashboards from "@/pages/dashboards";
 import NotFound from "@/pages/not-found";
 
-function Router({ onSectionChange, activeSection }: { onSectionChange: (section: string) => void; activeSection: string | null }) {
+function Router({ onSectionChange, activeSection }: { onSectionChange: (section: string | null) => void; activeSection: string | null }) {
   return (
     <Switch>
       <Route path="/" component={() => <Home onSectionChange={onSectionChange} activeSection={activeSection} />} />
@@ -34,7 +34,7 @@ export default function App() {
     "--sidebar-width-icon": "3rem",
   };
 
-  const handleSectionChange = (section: string) => {
+  const handleSectionChange = (section: string | null) => {
     setActiveSection(section);
     if (section) {
       setLocation(`/dashboards/${section}`);
