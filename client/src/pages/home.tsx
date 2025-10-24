@@ -10,6 +10,7 @@ import { CreatorEcosystemCards } from "@/components/creator-ecosystem-cards";
 import { ProtocolRankingsTable } from "@/components/protocol-rankings-table";
 import { useToast } from "@/hooks/use-toast";
 import type { Creator, Chain, Category } from "@db/schema";
+import { useEffect } from "react";
 
 interface HomeProps {
   onSectionChange?: (section: string) => void;
@@ -89,22 +90,29 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
     },
   ];
 
-  const zoraProtocols = [
-    {
-      rank: 1,
-      name: "Zora Network",
-      logo: "https://avatars.githubusercontent.com/u/77480173",
-      chains: 1,
-      category: "NFT Marketplace",
-      tvl: "$12.5m",
-      change1d: "+2.5%",
-      change7d: "+8.2%",
-      change1m: "+15.3%",
-      mcapTvl: "0.85",
-      fees24h: "$45k",
-      revenue: "$1.2m",
+  const { data: zoraData, isLoading: isLoadingZora } = useQuery({
+    queryKey: ["/api/zora-coins"],
+    queryFn: async () => {
+      const { getProfileCoins } = await import("@/lib/zora-api");
+      return getProfileCoins("zora", 50);
     },
-  ];
+    enabled: activeSection === "zora",
+  });
+
+  const zoraProtocols = zoraData?.data?.profile?.createdCoins?.edges?.map((edge, index) => ({
+    rank: index + 1,
+    name: edge.node?.name || "Unknown",
+    logo: edge.node?.mediaContent?.previewImage?.medium || "https://avatars.githubusercontent.com/u/77480173",
+    chains: 1,
+    category: "NFT Marketplace",
+    tvl: edge.node?.marketCap ? `$${(parseFloat(edge.node.marketCap) / 1e6).toFixed(2)}m` : "N/A",
+    change1d: edge.node?.marketCapDelta24h ? `${parseFloat(edge.node.marketCapDelta24h).toFixed(2)}%` : "0%",
+    change7d: "+8.2%",
+    change1m: "+15.3%",
+    mcapTvl: "0.85",
+    fees24h: edge.node?.volume24h ? `$${(parseFloat(edge.node.volume24h) / 1000).toFixed(0)}k` : "N/A",
+    revenue: edge.node?.totalVolume ? `$${(parseFloat(edge.node.totalVolume) / 1e6).toFixed(1)}m` : "N/A",
+  })) || [];
 
   const clankerProtocols = [
     {
@@ -130,6 +138,23 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
   const { data: protocols, isLoading: isLoadingProtocols } = useQuery<any[]>({
     queryKey: ["/api/protocols"],
   });
+
+  const { data: karmaGrants, isLoading: isLoadingKarma } = useQuery({
+    queryKey: ["/api/karma-grants", "octant"],
+    queryFn: async () => {
+      const { getKarmaGrants } = await import("@/lib/karma-api");
+      return getKarmaGrants("octant", 0, 100);
+    },
+    enabled: activeSection === "karma-gap" || activeSection === "gitcoin",
+  });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const section = window.location.pathname.split('/').pop();
+    if (section && section !== '' && section !== 'dashboards') {
+      setActiveSection(section);
+    }
+  }, []);
 
   const filteredCreators = creators?.filter((creator) => {
     const matchesSearch =
@@ -173,17 +198,17 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
   if (activeSection === "zora") {
     return (
       <div className="space-y-8">
-        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.("")} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
           <img src="/zora.png" alt="Zora" className="h-12 w-12 rounded-lg" />
           <div>
             <h1 className="text-3xl font-bold">Zora Ecosystem</h1>
-            <p className="text-muted-foreground">NFT creators and protocols on the Zora network</p>
+            <p className="text-muted-foreground">NFT creators and coins on the Zora network</p>
           </div>
         </div>
-        <ProtocolRankingsTable protocols={zoraProtocols} isLoading={isLoadingProtocols} />
+        <ProtocolRankingsTable protocols={zoraProtocols} isLoading={isLoadingZora} />
       </div>
     );
   }
@@ -278,32 +303,35 @@ export default function Home({ onSectionChange, activeSection }: HomeProps) {
   }
 
   if (activeSection === "karma-gap") {
+    const karmaProtocols = karmaGrants?.data?.slice(0, 20).map((grant, index) => ({
+      rank: index + 1,
+      name: grant.project?.details?.data?.title || grant.details?.data?.title || "Unknown Project",
+      logo: grant.project?.details?.data?.imageURL || "https://gap.karmahq.xyz/icons/karma-gap-logo.svg",
+      chains: 1,
+      category: grant.program?.[0]?.metadata?.title || "Grants",
+      tvl: grant.details?.data?.amount || "N/A",
+      change1d: "N/A",
+      change7d: "N/A",
+      change1m: "N/A",
+      mcapTvl: "N/A",
+      fees24h: `${grant.milestones?.length || 0} milestones`,
+      revenue: grant.milestones?.filter(m => m.status?.completed?.length).length ? 
+        `${grant.milestones.filter(m => m.status?.completed?.length).length} completed` : "0 completed",
+    })) || [];
+
     return (
       <div className="space-y-8">
-        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.("")} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
           <img src="https://gap.karmahq.xyz/icons/karma-gap-logo.svg" alt="Karma GAP" className="h-12 w-12 rounded-lg" />
           <div>
             <h1 className="text-3xl font-bold">Karma GAP</h1>
-            <p className="text-muted-foreground">Grant programs and public goods funding</p>
+            <p className="text-muted-foreground">Grant programs and public goods funding from Octant</p>
           </div>
         </div>
-        <ProtocolRankingsTable protocols={[{
-          rank: 1,
-          name: "Karma GAP",
-          logo: "https://gap.karmahq.xyz/icons/karma-gap-logo.svg",
-          chains: 3,
-          category: "Grants",
-          tvl: "$8.5m",
-          change1d: "+1.2%",
-          change7d: "+5.8%",
-          change1m: "+18.2%",
-          mcapTvl: "0.35",
-          fees24h: "$15k",
-          revenue: "$450k",
-        }]} isLoading={isLoadingProtocols} />
+        <ProtocolRankingsTable protocols={karmaProtocols} isLoading={isLoadingKarma} />
       </div>
     );
   }

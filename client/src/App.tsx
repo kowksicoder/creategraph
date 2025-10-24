@@ -16,11 +16,10 @@ import NotFound from "@/pages/not-found";
 function Router({ onSectionChange, activeSection }: { onSectionChange: (section: string) => void; activeSection: string | null }) {
   return (
     <Switch>
-      <Route path="/">
-        {() => <Home onSectionChange={onSectionChange} activeSection={activeSection} />}
-      </Route>
+      <Route path="/" component={() => <Home onSectionChange={onSectionChange} activeSection={activeSection} />} />
       <Route path="/metrics" component={Metrics} />
       <Route path="/tools" component={Tools} />
+      <Route path="/dashboards/:section" component={() => <Home onSectionChange={onSectionChange} activeSection={activeSection} />} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -37,7 +36,11 @@ export default function App() {
 
   const handleSectionChange = (section: string) => {
     setActiveSection(section);
-    setLocation("/");
+    if (section) {
+      setLocation(`/dashboards/${section}`);
+    } else {
+      setLocation("/");
+    }
   };
 
   return (
