@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeProvider } from "@/lib/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
 import Home from "@/pages/home";
 import Metrics from "@/pages/metrics";
 import Tools from "@/pages/tools";
@@ -48,7 +47,6 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                  <ThemeToggle />
                 </header>
                 <main className="flex-1 overflow-auto">
                   <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
