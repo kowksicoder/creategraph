@@ -139,14 +139,26 @@ export function AppSidebar() {
                         {section.items.map((item) => (
                           <SidebarMenuSubItem key={item.title}>
                             <SidebarMenuSubButton
-                              asChild
-                              isActive={location === item.url}
-                              className="text-gray-400 hover:text-white hover:bg-white/5 data-[active=true]:text-white data-[active=true]:bg-white/10"
+                              onClick={() => {
+                                const sectionMap: Record<string, string> = {
+                                  'Every1.fun': 'every1',
+                                  'Zora': 'zora',
+                                  'Base': 'base',
+                                  'Farcaster': 'farcaster',
+                                  'Clanker': 'clanker',
+                                  'Pumpfun': 'pumpfun',
+                                  'Karma GAP': 'karma-gap',
+                                  'Gitcoin': 'gitcoin'
+                                };
+                                const section = sectionMap[item.title];
+                                if (section && onSectionChange) {
+                                  onSectionChange(section);
+                                }
+                              }}
+                              className="text-gray-400 hover:text-white hover:bg-white/5 cursor-pointer"
                             >
-                              <a href={item.url}>
-                                <img src={item.logo} alt={item.title} className="h-4 w-4 rounded-sm" />
-                                <span>{item.title}</span>
-                              </a>
+                              <img src={item.logo} alt={item.title} className="h-4 w-4 rounded-sm" />
+                              <span>{item.title}</span>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
                         ))}

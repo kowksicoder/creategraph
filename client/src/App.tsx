@@ -13,15 +13,14 @@ import Tools from "@/pages/tools";
 import Dashboards from "@/pages/dashboards";
 import NotFound from "@/pages/not-found";
 
-function Router({ onSectionChange }: { onSectionChange: (section: string) => void }) {
+function Router({ onSectionChange, activeSection }: { onSectionChange: (section: string) => void; activeSection: string | null }) {
   return (
     <Switch>
       <Route path="/">
-        {() => <Home onSectionChange={onSectionChange} />}
+        {() => <Home onSectionChange={onSectionChange} activeSection={activeSection} />}
       </Route>
       <Route path="/metrics" component={Metrics} />
       <Route path="/tools" component={Tools} />
-      <Route path="/dashboards" component={Dashboards} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -68,7 +67,7 @@ export default function App() {
                 </header>
                 <main className="flex-1 overflow-auto">
                   <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                    <Router onSectionChange={handleSectionChange} />
+                    <Router onSectionChange={handleSectionChange} activeSection={activeSection} />
                   </div>
                 </main>
               </div>

@@ -13,16 +13,16 @@ import type { Creator, Chain, Category } from "@db/schema";
 
 interface HomeProps {
   onSectionChange?: (section: string) => void;
+  activeSection?: string | null;
 }
 
-export default function Home({ onSectionChange }: HomeProps) {
+export default function Home({ onSectionChange, activeSection }: HomeProps) {
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState<"All" | "Creator" | "Protocol">("All");
   const [selectedCategory, setSelectedCategory] = useState<Category | "All">("All");
   const [selectedChain, setSelectedChain] = useState<Chain | "All">("All");
   const [activeTab, setActiveTab] = useState("overview");
-  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   const every1Protocols = [
     {
@@ -155,7 +155,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "every1") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -173,7 +173,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "zora") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -191,7 +191,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "base") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -209,7 +209,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "farcaster") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -227,7 +227,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "clanker") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -243,9 +243,26 @@ export default function Home({ onSectionChange }: HomeProps) {
   }
 
   if (activeSection === "pumpfun") {
+    const pumpfunProtocols = [
+      {
+        rank: 1,
+        name: "Pump.fun",
+        logo: "https://pump.fun/_next/static/media/icon.0b0bcb62.png",
+        chains: 1,
+        category: "Meme Coins",
+        tvl: "$125m",
+        change1d: "+8.2%",
+        change7d: "+32.5%",
+        change1m: "+89.3%",
+        mcapTvl: "3.2",
+        fees24h: "$2.1m",
+        revenue: "$45m",
+      },
+    ];
+    
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -255,7 +272,7 @@ export default function Home({ onSectionChange }: HomeProps) {
             <p className="text-muted-foreground">Meme coin launches and trending tokens</p>
           </div>
         </div>
-        <ProtocolRankingsTable protocols={clankerProtocols} isLoading={isLoadingProtocols} />
+        <ProtocolRankingsTable protocols={pumpfunProtocols} isLoading={isLoadingProtocols} />
       </div>
     );
   }
@@ -263,7 +280,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "karma-gap") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
@@ -294,7 +311,7 @@ export default function Home({ onSectionChange }: HomeProps) {
   if (activeSection === "gitcoin") {
     return (
       <div className="space-y-8">
-        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+        <button onClick={() => onSectionChange?.(null as any)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
           ← Back to Dashboard
         </button>
         <div className="flex items-center gap-4">
