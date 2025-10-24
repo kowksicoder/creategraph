@@ -48,9 +48,10 @@ const dashboardSections = [
     title: "Creator Economy",
     icon: BarChart3,
     items: [
-      { title: "Zora", logo: "https://avatars.githubusercontent.com/u/77480173", url: "/dashboards/zora" },
-      { title: "Base", logo: "https://avatars.githubusercontent.com/u/108554348", url: "/dashboards/base" },
-      { title: "Farcaster", logo: "https://avatars.githubusercontent.com/u/85949717", url: "/dashboards/farcaster" },
+      { title: "Every1.fun", logo: "/e1-logo.png", url: "/dashboards/every1" },
+      { title: "Farcaster", logo: "/f78c316b-2dc4-4704-9639-e882a35e832e.png", url: "/dashboards/farcaster" },
+      { title: "Base", logo: "/5928a375-ff63-4456-9290-286700a6f961.png", url: "/dashboards/base" },
+      { title: "Zora", logo: "/zora.png", url: "/dashboards/zora" },
       { title: "Clanker", logo: "https://www.clanker.world/favicon.ico", url: "/dashboards/clanker" },
       { title: "Pumpfun", logo: "https://pump.fun/_next/static/media/icon.0b0bcb62.png", url: "/dashboards/pumpfun" },
     ],
@@ -59,7 +60,7 @@ const dashboardSections = [
     title: "Public Goods",
     icon: BarChart3,
     items: [
-      { title: "Karma GAP", logo: "https://gap.karmahq.xyz/icons/karma-gap-logo.svg", url: "/dashboards/karma-gap" },
+      { title: "Karma GAP", logo: "/f1b92420-d56e-4049-b9b9-d29555229bb3.jpg", url: "/dashboards/karma-gap" },
       { title: "Gitcoin grants", logo: "https://www.gitcoin.co/favicon.ico", url: "/dashboards/gitcoin" },
     ],
   },

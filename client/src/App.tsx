@@ -17,6 +17,7 @@ import ClankerDashboard from "@/pages/dashboards/clanker";
 import PumpfunDashboard from "@/pages/dashboards/pumpfun";
 import KarmaGapDashboard from "@/pages/dashboards/karma-gap";
 import GitcoinDashboard from "@/pages/dashboards/gitcoin";
+import Every1Dashboard from "@/pages/dashboards/every1";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/metrics" component={Metrics} />
       <Route path="/tools" component={Tools} />
       <Route path="/dashboards" component={Dashboards} />
+      <Route path="/dashboards/every1" component={Every1Dashboard} />
       <Route path="/dashboards/zora" component={ZoraDashboard} />
       <Route path="/dashboards/base" component={BaseDashboard} />
       <Route path="/dashboards/farcaster" component={FarcasterDashboard} />
@@ -60,6 +62,18 @@ export default function App() {
                         CreatorsGraph
                       </div>
                     </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-64">
+                      <input
+                        type="text"
+                        placeholder="Search..."
+                        className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                      />
+                    </div>
+                    <button className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors">
+                      Login
+                    </button>
                   </div>
                 </header>
                 <main className="flex-1 overflow-auto">
