@@ -23,23 +23,12 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { toast } from "sonner"; // Assuming sonner is used for toast notifications
 
 const mainMenuItems = [
   {
     title: "Home",
     url: "/",
     icon: Home,
-  },
-  {
-    title: "Metrics",
-    url: "/metrics",
-    icon: BarChart3,
-  },
-  {
-    title: "Tools",
-    url: "/tools",
-    icon: Wrench,
   },
 ];
 
@@ -49,8 +38,8 @@ const dashboardSections = [
     icon: BarChart3,
     items: [
       { title: "Every1.fun", logo: "/e1-logo.png", url: "/dashboards/every1" },
-      { title: "Farcaster", logo: "/f78c316b-2dc4-4704-9639-e882a35e832e.png", url: "/dashboards/farcaster" },
-      { title: "Base", logo: "/5928a375-ff63-4456-9290-286700a6f961.png", url: "/dashboards/base" },
+      { title: "Farcaster", logo: "/farcaster.png", url: "/dashboards/farcaster" },
+      { title: "Base", logo: "/base-logo.png", url: "/dashboards/base" },
       { title: "Zora", logo: "/zora.png", url: "/dashboards/zora" },
       { title: "Clanker", logo: "https://www.clanker.world/favicon.ico", url: "/dashboards/clanker" },
       { title: "Pumpfun", logo: "https://pump.fun/_next/static/media/icon.0b0bcb62.png", url: "/dashboards/pumpfun" },
@@ -61,8 +50,21 @@ const dashboardSections = [
     icon: BarChart3,
     items: [
       { title: "Karma GAP", logo: "/f1b92420-d56e-4049-b9b9-d29555229bb3.jpg", url: "/dashboards/karma-gap" },
-      { title: "Gitcoin grants", logo: "https://www.gitcoin.co/favicon.ico", url: "/dashboards/gitcoin" },
+      { title: "Gitcoin grants", logo: "/gitcoingrant.png", url: "/dashboards/gitcoin" },
     ],
+  },
+];
+
+const bottomMenuItems = [
+  {
+    title: "Metrics",
+    url: "/metrics",
+    icon: BarChart3,
+  },
+  {
+    title: "Tools",
+    url: "/tools",
+    icon: Wrench,
   },
 ];
 
@@ -77,16 +79,8 @@ export function AppSidebar() {
     setOpenSections((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
-  const handleSectionClick = (sectionTitle: string) => {
-    // Logic to handle section click, potentially showing content within the current view
-    // For now, let's just show a toast notification
-    toast.info(`Navigating to ${sectionTitle} section...`);
-    // In a real implementation, you would update a state to render the corresponding section
-  };
-
-
   return (
-    <Sidebar data-testid="sidebar-main" className="border-r bg-[#1a2332]">
+    <Sidebar data-testid="sidebar-main" className="border-r bg-[#1a2332] [&_[data-sidebar=content]]:overflow-y-auto [&_[data-sidebar=content]]:scrollbar-hide">
       <SidebarHeader className="p-6 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
@@ -167,6 +161,22 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-4 space-y-2">
+        <SidebarMenu>
+          {bottomMenuItems.map((item) => (
+            <SidebarMenuItem key={item.title}>
+              <SidebarMenuButton
+                asChild
+                isActive={location === item.url}
+                className="h-12 text-base text-gray-300 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground hover:bg-white/5"
+              >
+                <a href={item.url}>
+                  <item.icon className="h-5 w-5" />
+                  <span className="font-medium">{item.title}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
         <Button
           variant="outline"
           className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border-white/10 text-white"

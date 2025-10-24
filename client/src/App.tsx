@@ -52,11 +52,6 @@ export default function App() {
                 <header className="flex items-center justify-between px-6 py-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
                   <div className="flex items-center gap-4">
                     <SidebarTrigger data-testid="button-sidebar-toggle" />
-                    <div className="flex items-center gap-2">
-                      <div className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                        CreatorsGraph
-                      </div>
-                    </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="relative w-64">
