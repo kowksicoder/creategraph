@@ -1,5 +1,5 @@
 
-import { Home, BarChart3, Wrench, User, ChevronDown, Palette, Layers, Radio, Briefcase, Rocket, GitBranch, Bitcoin } from "lucide-react";
+import { Home, BarChart3, Wrench, User, ChevronDown } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -48,19 +48,19 @@ const dashboardSections = [
     title: "Creator Economy",
     icon: BarChart3,
     items: [
-      { title: "Zora", icon: Palette, url: "/dashboards/zora" },
-      { title: "Base", icon: Layers, url: "/dashboards/base" },
-      { title: "Farcaster", icon: Radio, url: "/dashboards/farcaster" },
-      { title: "Clanker", icon: Briefcase, url: "/dashboards/clanker" },
-      { title: "Pumpfun", icon: Rocket, url: "/dashboards/pumpfun" },
+      { title: "Zora", logo: "https://avatars.githubusercontent.com/u/77480173", url: "/dashboards/zora" },
+      { title: "Base", logo: "https://avatars.githubusercontent.com/u/108554348", url: "/dashboards/base" },
+      { title: "Farcaster", logo: "https://avatars.githubusercontent.com/u/85949717", url: "/dashboards/farcaster" },
+      { title: "Clanker", logo: "https://www.clanker.world/favicon.ico", url: "/dashboards/clanker" },
+      { title: "Pumpfun", logo: "https://pump.fun/_next/static/media/icon.0b0bcb62.png", url: "/dashboards/pumpfun" },
     ],
   },
   {
     title: "Public Goods",
     icon: BarChart3,
     items: [
-      { title: "Karma GAP", icon: BarChart3, url: "/dashboards/karma-gap" },
-      { title: "Gitcoin grants", icon: GitBranch, url: "/dashboards/gitcoin" },
+      { title: "Karma GAP", logo: "https://gap.karmahq.xyz/icons/karma-gap-logo.svg", url: "/dashboards/karma-gap" },
+      { title: "Gitcoin grants", logo: "https://www.gitcoin.co/favicon.ico", url: "/dashboards/gitcoin" },
     ],
   },
 ];
@@ -141,7 +141,7 @@ export function AppSidebar() {
                               className="text-gray-400 hover:text-white hover:bg-white/5 data-[active=true]:text-white data-[active=true]:bg-white/10"
                             >
                               <a href={item.url}>
-                                <item.icon className="h-4 w-4" />
+                                <img src={item.logo} alt={item.title} className="h-4 w-4 rounded-sm" />
                                 <span>{item.title}</span>
                               </a>
                             </SidebarMenuSubButton>

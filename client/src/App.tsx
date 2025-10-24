@@ -10,6 +10,13 @@ import Home from "@/pages/home";
 import Metrics from "@/pages/metrics";
 import Tools from "@/pages/tools";
 import Dashboards from "@/pages/dashboards";
+import ZoraDashboard from "@/pages/dashboards/zora";
+import BaseDashboard from "@/pages/dashboards/base";
+import FarcasterDashboard from "@/pages/dashboards/farcaster";
+import ClankerDashboard from "@/pages/dashboards/clanker";
+import PumpfunDashboard from "@/pages/dashboards/pumpfun";
+import KarmaGapDashboard from "@/pages/dashboards/karma-gap";
+import GitcoinDashboard from "@/pages/dashboards/gitcoin";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +26,13 @@ function Router() {
       <Route path="/metrics" component={Metrics} />
       <Route path="/tools" component={Tools} />
       <Route path="/dashboards" component={Dashboards} />
+      <Route path="/dashboards/zora" component={ZoraDashboard} />
+      <Route path="/dashboards/base" component={BaseDashboard} />
+      <Route path="/dashboards/farcaster" component={FarcasterDashboard} />
+      <Route path="/dashboards/clanker" component={ClankerDashboard} />
+      <Route path="/dashboards/pumpfun" component={PumpfunDashboard} />
+      <Route path="/dashboards/karma-gap" component={KarmaGapDashboard} />
+      <Route path="/dashboards/gitcoin" component={GitcoinDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
