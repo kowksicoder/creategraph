@@ -1,5 +1,5 @@
 
-import { Home, BarChart3, Wrench, LayoutDashboard, User, ChevronDown } from "lucide-react";
+import { Home, BarChart3, Wrench, User, ChevronDown, Palette, Layers, Radio, Briefcase, Rocket, GitBranch, Bitcoin } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -9,6 +9,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
@@ -38,58 +41,43 @@ const mainMenuItems = [
     url: "/tools",
     icon: Wrench,
   },
-  {
-    title: "Custom Dashboards",
-    url: "/dashboards",
-    icon: LayoutDashboard,
-  },
 ];
 
-const additionalSections = [
+const dashboardSections = [
   {
-    title: "Market Overview",
-    items: [],
+    title: "Creator Economy",
+    icon: BarChart3,
+    items: [
+      { title: "Zora", icon: Palette, url: "/dashboards/zora" },
+      { title: "Base", icon: Layers, url: "/dashboards/base" },
+      { title: "Farcaster", icon: Radio, url: "/dashboards/farcaster" },
+      { title: "Clanker", icon: Briefcase, url: "/dashboards/clanker" },
+      { title: "Pumpfun", icon: Rocket, url: "/dashboards/pumpfun" },
+    ],
   },
   {
-    title: "Yields",
-    items: [],
-  },
-  {
-    title: "Fees & Revenue",
-    items: [],
-  },
-  {
-    title: "Volume",
-    items: [],
-  },
-  {
-    title: "Stablecoins",
-    items: [],
-  },
-  {
-    title: "Airdrops",
-    items: [],
-  },
-  {
-    title: "Bridges",
-    items: [],
-  },
-  {
-    title: "ETFs",
-    items: [],
+    title: "Public Goods",
+    icon: BarChart3,
+    items: [
+      { title: "Karma GAP", icon: BarChart3, url: "/dashboards/karma-gap" },
+      { title: "Gitcoin grants", icon: GitBranch, url: "/dashboards/gitcoin" },
+    ],
   },
 ];
 
 export function AppSidebar() {
   const [location] = useLocation();
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    "Creator Economy": true,
+    "Public Goods": true,
+  });
 
   const toggleSection = (title: string) => {
     setOpenSections((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
   return (
-    <Sidebar data-testid="sidebar-main" className="border-r">
+    <Sidebar data-testid="sidebar-main" className="border-r bg-[#1a2332]">
       <SidebarHeader className="p-6 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
@@ -97,7 +85,7 @@ export function AppSidebar() {
               <div className="w-6 h-6 rounded-full bg-primary-foreground/40" />
             </div>
           </div>
-          <div className="text-xl font-bold">CreatorsGraph</div>
+          <div className="text-xl font-bold text-white">CreatorsGraph</div>
         </div>
       </SidebarHeader>
 
@@ -110,7 +98,7 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     isActive={location === item.url}
-                    className="h-12 text-base data-[active=true]:bg-primary data-[active=true]:text-primary-foreground hover:bg-primary/10"
+                    className="h-12 text-base text-gray-300 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground hover:bg-white/5"
                     data-testid={`link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     <a href={item.url}>
@@ -125,45 +113,54 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <Collapsible defaultOpen className="group/collapsible">
-            <CollapsibleTrigger className="flex w-full items-center justify-between rounded-md px-4 py-2 text-sm hover:bg-accent">
-              <span className="font-medium text-muted-foreground">Old Menu</span>
-              <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180" />
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {additionalSections.map((section) => (
-                    <SidebarMenuItem key={section.title}>
-                      <Collapsible
-                        open={openSections[section.title]}
-                        onOpenChange={() => toggleSection(section.title)}
-                      >
-                        <CollapsibleTrigger className="flex w-full items-center justify-between rounded-md px-4 py-2 text-sm hover:bg-accent">
-                          <span>{section.title}</span>
-                          <ChevronDown className="h-4 w-4 transition-transform data-[state=open]:rotate-180" />
-                        </CollapsibleTrigger>
-                        {section.items.length > 0 && (
-                          <CollapsibleContent>
-                            <div className="pl-4">
-                              {/* Submenu items would go here */}
-                            </div>
-                          </CollapsibleContent>
-                        )}
-                      </Collapsible>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </CollapsibleContent>
-          </Collapsible>
+          <SidebarGroupLabel className="text-gray-400 uppercase text-xs tracking-wider px-4 py-2">
+            Dashboards
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {dashboardSections.map((section) => (
+                <SidebarMenuItem key={section.title}>
+                  <Collapsible
+                    open={openSections[section.title]}
+                    onOpenChange={() => toggleSection(section.title)}
+                  >
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuButton className="h-11 text-white hover:bg-white/5">
+                        <section.icon className="h-5 w-5" />
+                        <span className="font-medium">{section.title}</span>
+                        <ChevronDown className="ml-auto h-4 w-4 transition-transform data-[state=open]:rotate-180" />
+                      </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {section.items.map((item) => (
+                          <SidebarMenuSubItem key={item.title}>
+                            <SidebarMenuSubButton
+                              asChild
+                              isActive={location === item.url}
+                              className="text-gray-400 hover:text-white hover:bg-white/5 data-[active=true]:text-white data-[active=true]:bg-white/10"
+                            >
+                              <a href={item.url}>
+                                <item.icon className="h-4 w-4" />
+                                <span>{item.title}</span>
+                              </a>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  </Collapsible>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter className="p-4 space-y-2">
         <Button
           variant="outline"
-          className="w-full justify-start gap-2 bg-primary/10 hover:bg-primary/20 border-primary/20"
+          className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border-white/10 text-white"
         >
           <User className="h-4 w-4" />
           <span>Sign In / Subscribe</span>
