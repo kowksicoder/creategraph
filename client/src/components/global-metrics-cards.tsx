@@ -2,12 +2,24 @@ import { Card } from "@/components/ui/card";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
 import type { GlobalMetric } from "@shared/schema";
 
 export function GlobalMetricsCards() {
-  const { data: metrics, isLoading } = useQuery<GlobalMetric[]>({
+  const { toast } = useToast();
+  const { data: metrics, isLoading, isSuccess } = useQuery<GlobalMetric[]>({
     queryKey: ["/api/global-metrics"],
   });
+
+  useEffect(() => {
+    if (isSuccess && metrics) {
+      toast({
+        title: "Metrics Loaded",
+        description: "Global metrics have been successfully updated.",
+      });
+    }
+  }, [isSuccess, toast]);
 
   if (isLoading) {
     return (

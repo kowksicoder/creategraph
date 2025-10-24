@@ -18,15 +18,57 @@ interface Protocol {
 }
 
 interface ProtocolRankingsTableProps {
-  protocols: Protocol[];
+  protocols?: Protocol[];
+  isLoading?: boolean;
 }
 
-export function ProtocolRankingsTable({ protocols }: ProtocolRankingsTableProps) {
+export function ProtocolRankingsTable({ protocols = [], isLoading = false }: ProtocolRankingsTableProps) {
   const getChangeColor = (value: string) => {
     if (value.startsWith('+')) return 'text-green-500';
     if (value.startsWith('-')) return 'text-red-500';
     return 'text-gray-400';
   };
+
+  if (isLoading) {
+    return (
+      <div className="rounded-lg border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-b">
+              <TableHead className="w-12"></TableHead>
+              <TableHead className="w-12">#</TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead className="text-right">TVL</TableHead>
+              <TableHead className="text-right">1d Change</TableHead>
+              <TableHead className="text-right">7d Change</TableHead>
+              <TableHead className="text-right">1m Change</TableHead>
+              <TableHead className="text-right">Mcap/TVL</TableHead>
+              <TableHead className="text-right">Fees 24h</TableHead>
+              <TableHead className="text-right">Revenue</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <TableRow key={i}>
+                <TableCell><div className="h-4 w-4 bg-muted animate-pulse rounded"></div></TableCell>
+                <TableCell><div className="h-4 w-8 bg-muted animate-pulse rounded"></div></TableCell>
+                <TableCell><div className="h-6 w-32 bg-muted animate-pulse rounded"></div></TableCell>
+                <TableCell><div className="h-4 w-20 bg-muted animate-pulse rounded"></div></TableCell>
+                <TableCell><div className="h-4 w-16 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+                <TableCell><div className="h-4 w-12 bg-muted animate-pulse rounded ml-auto"></div></TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-lg border bg-card">
