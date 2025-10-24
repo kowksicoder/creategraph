@@ -1,7 +1,8 @@
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { TimePeriod } from "@shared/schema";
 
 const timePeriods: TimePeriod[] = ["24h", "7d", "30d", "90d", "1y", "All"];
@@ -10,7 +11,7 @@ const timePeriods: TimePeriod[] = ["24h", "7d", "30d", "90d", "1y", "All"];
 const generateChartData = (period: TimePeriod) => {
   const dataPoints = period === "24h" ? 24 : period === "7d" ? 7 : period === "30d" ? 30 : period === "90d" ? 90 : period === "1y" ? 12 : 24;
   const baseValue = 152_829_000_000;
-  
+
   return Array.from({ length: dataPoints }, (_, i) => ({
     date: period === "1y" ? `Month ${i + 1}` : `Day ${i + 1}`,
     tvl: baseValue + Math.random() * 20_000_000_000 - 10_000_000_000,
@@ -19,7 +20,25 @@ const generateChartData = (period: TimePeriod) => {
 
 export function TVLChart() {
   const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>("7d");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   const data = generateChartData(selectedPeriod);
+
+  if (isLoading) {
+    return (
+      <Card className="p-6">
+        <div className="space-y-4">
+          <Skeleton className="h-6 w-48" />
+          <Skeleton className="h-[300px] w-full" />
+        </div>
+      </Card>
+    );
+  }
 
   return (
     <Card className="p-6">
@@ -54,12 +73,12 @@ export function TVLChart() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis 
-                dataKey="date" 
+              <XAxis
+                dataKey="date"
                 className="text-xs"
                 tick={{ fill: 'hsl(var(--muted-foreground))' }}
               />
-              <YAxis 
+              <YAxis
                 className="text-xs"
                 tick={{ fill: 'hsl(var(--muted-foreground))' }}
                 tickFormatter={(value) => `$${(value / 1e9).toFixed(0)}B`}

@@ -1,5 +1,4 @@
-
-import { Home, BarChart3, Wrench, User, ChevronDown } from "lucide-react";
+import { Home, BarChart3, Wrench, User, ChevronDown, Rocket, TrendingUp, Award } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -24,6 +23,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { toast } from "sonner"; // Assuming sonner is used for toast notifications
 
 const mainMenuItems = [
   {
@@ -76,6 +76,14 @@ export function AppSidebar() {
   const toggleSection = (title: string) => {
     setOpenSections((prev) => ({ ...prev, [title]: !prev[title] }));
   };
+
+  const handleSectionClick = (sectionTitle: string) => {
+    // Logic to handle section click, potentially showing content within the current view
+    // For now, let's just show a toast notification
+    toast.info(`Navigating to ${sectionTitle} section...`);
+    // In a real implementation, you would update a state to render the corresponding section
+  };
+
 
   return (
     <Sidebar data-testid="sidebar-main" className="border-r bg-[#1a2332]">

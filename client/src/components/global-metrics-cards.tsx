@@ -8,7 +8,7 @@ import type { GlobalMetric } from "@shared/schema";
 
 export function GlobalMetricsCards() {
   const { toast } = useToast();
-  const { data: metrics, isLoading, isSuccess } = useQuery<GlobalMetric[]>({
+  const { data: metrics, isLoading, isSuccess, isError } = useQuery<GlobalMetric[]>({
     queryKey: ["/api/global-metrics"],
   });
 
@@ -19,7 +19,14 @@ export function GlobalMetricsCards() {
         description: "Global metrics have been successfully updated.",
       });
     }
-  }, [isSuccess, toast]);
+    if (isError) {
+      toast({
+        title: "Error Loading Metrics",
+        description: "Failed to load global metrics. Please try again.",
+        variant: "destructive",
+      });
+    }
+  }, [isSuccess, isError, toast]);
 
   if (isLoading) {
     return (

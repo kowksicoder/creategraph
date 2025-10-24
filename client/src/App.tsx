@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { useState } from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -10,40 +11,34 @@ import Home from "@/pages/home";
 import Metrics from "@/pages/metrics";
 import Tools from "@/pages/tools";
 import Dashboards from "@/pages/dashboards";
-import ZoraDashboard from "@/pages/dashboards/zora";
-import BaseDashboard from "@/pages/dashboards/base";
-import FarcasterDashboard from "@/pages/dashboards/farcaster";
-import ClankerDashboard from "@/pages/dashboards/clanker";
-import PumpfunDashboard from "@/pages/dashboards/pumpfun";
-import KarmaGapDashboard from "@/pages/dashboards/karma-gap";
-import GitcoinDashboard from "@/pages/dashboards/gitcoin";
-import Every1Dashboard from "@/pages/dashboards/every1";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+function Router({ onSectionChange }: { onSectionChange: (section: string) => void }) {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/">
+        {() => <Home onSectionChange={onSectionChange} />}
+      </Route>
       <Route path="/metrics" component={Metrics} />
       <Route path="/tools" component={Tools} />
       <Route path="/dashboards" component={Dashboards} />
-      <Route path="/dashboards/every1" component={Every1Dashboard} />
-      <Route path="/dashboards/zora" component={ZoraDashboard} />
-      <Route path="/dashboards/base" component={BaseDashboard} />
-      <Route path="/dashboards/farcaster" component={FarcasterDashboard} />
-      <Route path="/dashboards/clanker" component={ClankerDashboard} />
-      <Route path="/dashboards/pumpfun" component={PumpfunDashboard} />
-      <Route path="/dashboards/karma-gap" component={KarmaGapDashboard} />
-      <Route path="/dashboards/gitcoin" component={GitcoinDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
 export default function App() {
+  const [, setLocation] = useLocation();
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  
   const style = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3rem",
+  };
+
+  const handleSectionChange = (section: string) => {
+    setActiveSection(section);
+    setLocation("/");
   };
 
   return (
@@ -52,7 +47,7 @@ export default function App() {
         <TooltipProvider>
           <SidebarProvider style={style as React.CSSProperties}>
             <div className="flex h-screen w-full">
-              <AppSidebar />
+              <AppSidebar onSectionChange={handleSectionChange} />
               <div className="flex flex-col flex-1 overflow-hidden">
                 <header className="flex items-center justify-between px-6 py-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
                   <div className="flex items-center gap-4">
@@ -78,7 +73,7 @@ export default function App() {
                 </header>
                 <main className="flex-1 overflow-auto">
                   <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                    <Router />
+                    <Router onSectionChange={handleSectionChange} />
                   </div>
                 </main>
               </div>

@@ -11,13 +11,18 @@ import { ProtocolRankingsTable } from "@/components/protocol-rankings-table";
 import { useToast } from "@/hooks/use-toast";
 import type { Creator, Chain, Category } from "@db/schema";
 
-export default function Home() {
+interface HomeProps {
+  onSectionChange?: (section: string) => void;
+}
+
+export default function Home({ onSectionChange }: HomeProps) {
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState<"All" | "Creator" | "Protocol">("All");
   const [selectedCategory, setSelectedCategory] = useState<Category | "All">("All");
   const [selectedChain, setSelectedChain] = useState<Chain | "All">("All");
   const [activeTab, setActiveTab] = useState("overview");
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   const every1Protocols = [
     {
@@ -145,6 +150,177 @@ export default function Home() {
     if (!protocols) return [];
     return protocols.filter((p) => p.category === category);
   };
+
+  // Render section content based on activeSection
+  if (activeSection === "every1") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="/e1-logo.png" alt="Every1.fun" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Every1.fun</h1>
+            <p className="text-muted-foreground">Creator economy platform metrics and analytics</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={every1Protocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "zora") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="/zora.png" alt="Zora" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Zora Ecosystem</h1>
+            <p className="text-muted-foreground">NFT creators and protocols on the Zora network</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={zoraProtocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "base") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="/base-logo.png" alt="Base" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Base Ecosystem</h1>
+            <p className="text-muted-foreground">Top protocols and builders on Base L2</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={baseProtocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "farcaster") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="/farcaster.png" alt="Farcaster" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Farcaster Ecosystem</h1>
+            <p className="text-muted-foreground">Decentralized social media creators and apps</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={farcasterProtocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "clanker") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="https://www.clanker.world/favicon.ico" alt="Clanker" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Clanker Ecosystem</h1>
+            <p className="text-muted-foreground">Token launches and creators on Clanker</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={clankerProtocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "pumpfun") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="https://pump.fun/_next/static/media/icon.0b0bcb62.png" alt="Pumpfun" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Pump.fun Ecosystem</h1>
+            <p className="text-muted-foreground">Meme coin launches and trending tokens</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={clankerProtocols} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "karma-gap") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="https://gap.karmahq.xyz/icons/karma-gap-logo.svg" alt="Karma GAP" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Karma GAP</h1>
+            <p className="text-muted-foreground">Grant programs and public goods funding</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={[{
+          rank: 1,
+          name: "Karma GAP",
+          logo: "https://gap.karmahq.xyz/icons/karma-gap-logo.svg",
+          chains: 3,
+          category: "Grants",
+          tvl: "$8.5m",
+          change1d: "+1.2%",
+          change7d: "+5.8%",
+          change1m: "+18.2%",
+          mcapTvl: "0.35",
+          fees24h: "$15k",
+          revenue: "$450k",
+        }]} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
+
+  if (activeSection === "gitcoin") {
+    return (
+      <div className="space-y-8">
+        <button onClick={() => setActiveSection(null)} className="text-sm text-muted-foreground hover:text-foreground mb-4">
+          ← Back to Dashboard
+        </button>
+        <div className="flex items-center gap-4">
+          <img src="/gitcoingrant.png" alt="Gitcoin" className="h-12 w-12 rounded-lg" />
+          <div>
+            <h1 className="text-3xl font-bold">Gitcoin Grants</h1>
+            <p className="text-muted-foreground">Public goods funding and grant programs</p>
+          </div>
+        </div>
+        <ProtocolRankingsTable protocols={[{
+          rank: 1,
+          name: "Gitcoin Grants",
+          logo: "/gitcoingrant.png",
+          chains: 5,
+          category: "Grants",
+          tvl: "$42.5m",
+          change1d: "+2.1%",
+          change7d: "+9.5%",
+          change1m: "+25.8%",
+          mcapTvl: "0.28",
+          fees24h: "$85k",
+          revenue: "$2.1m",
+        }]} isLoading={isLoadingProtocols} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
